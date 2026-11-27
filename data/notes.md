@@ -1,0 +1,7 @@
+- Every place (restaurant, café, bar, ice-cream shop…) is typed schema:FoodEstablishment; use schema:FoodEstablishment unless the user asks for a specific type such as schema:Restaurant or schema:CafeOrCoffeeShop.
+- Town names: use ?place schema:address ?a . ?a schema:addressLocality ?town . The moto:City nodes have NO names, and moto:Street names (via schema:streetAddress) are unreliable – do not use them for towns.
+- Hannover city itself is not in this dataset; nearby towns have schema:addressRegion "Region Hannover".
+- Cuisines are free-text tags in German (@de) and English (@en), e.g. "vegetarisch"/"vegetarian", "italienisch"/"Italian", "indisch"/"Indian". Match both languages with CONTAINS on a short stem, e.g. "vegetar", "italien", "indi".
+- Opening hours: ?place schema:openingHoursSpecification ?oh . ?oh schema:dayOfWeek schema:Sunday ; schema:opens ?o ; schema:closes ?c . Times look like "18:00:00+01:00"; compare with SUBSTR(STR(?o),1,5) e.g. "18:00".
+- Places can have several schema:name values; use SAMPLE(?name) or DISTINCT.
+- Coordinates: ?place geo:hasGeometry ?geom . ?geom geo:asWKT ?wkt  (wkt like "POINT(lon lat)").

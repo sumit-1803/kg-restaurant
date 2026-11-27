@@ -1,0 +1,66 @@
+[
+  {
+    "question": "How many restaurants are in Bremerhaven?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a schema:Restaurant . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(LCASE(STR(?town))=\"bremerhaven\") }"
+  },
+  {
+    "question": "How many ice cream shops are in the dataset?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a schema:IceCreamShop }"
+  },
+  {
+    "question": "Which Indian restaurants are in Osnabrück?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p schema:name ?name ; schema:servesCuisine ?c . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?c)),\"indi\")) FILTER(CONTAINS(LCASE(STR(?town)),\"osnabrück\")) }"
+  },
+  {
+    "question": "List the vegan places in Wolfsburg.",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p schema:name ?name ; schema:servesCuisine ?c . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?c)),\"vegan\")) FILTER(CONTAINS(LCASE(STR(?town)),\"wolfsburg\")) }"
+  },
+  {
+    "question": "Which places are in the Region Hannover?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p a schema:FoodEstablishment ; schema:name ?name ; schema:address ?a . ?a schema:addressRegion ?r FILTER(STR(?r)=\"Region Hannover\") }"
+  },
+  {
+    "question": "What is the phone number of Restaurant Paschenburg?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?tel WHERE { ?p schema:name ?n ; schema:telephone ?tel FILTER(CONTAINS(LCASE(STR(?n)),\"paschenburg\")) }"
+  },
+  {
+    "question": "What is the website of Restaurant Paschenburg?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?url WHERE { ?p schema:name ?n ; schema:URL ?url FILTER(CONTAINS(LCASE(STR(?n)),\"paschenburg\")) }"
+  },
+  {
+    "question": "On which days is Restaurant Paschenburg open?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?day WHERE { ?p schema:name ?n ; schema:openingHoursSpecification ?oh . ?oh schema:dayOfWeek ?day FILTER(CONTAINS(LCASE(STR(?n)),\"paschenburg\")) }"
+  },
+  {
+    "question": "Which bars or pubs are in Göttingen?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p a schema:BarOrPub ; schema:name ?name . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?town)),\"göttingen\")) }"
+  },
+  {
+    "question": "Which Greek restaurants are in Peine?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p schema:name ?name ; schema:servesCuisine ?c . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?c)),\"griech\") || CONTAINS(LCASE(STR(?c)),\"greek\")) FILTER(CONTAINS(LCASE(STR(?town)),\"peine\")) }"
+  },
+  {
+    "question": "Which town has the most places?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT ?town WHERE { { SELECT ?town (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p schema:address ?a . ?a schema:addressLocality ?town . } GROUP BY ?town ORDER BY DESC(?n) LIMIT 1 } }"
+  },
+  {
+    "question": "How many places serve Chinese food?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p schema:servesCuisine ?c FILTER(CONTAINS(LCASE(STR(?c)),\"chines\")) }"
+  },
+  {
+    "question": "Which places in Juist are open on Monday?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p schema:name ?name ; schema:openingHoursSpecification ?oh . ?oh schema:dayOfWeek schema:Monday . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?town)),\"juist\")) }"
+  },
+  {
+    "question": "Which places in Aurich open before 08:00 on Saturday?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p schema:name ?name ; schema:openingHoursSpecification ?oh . ?oh schema:dayOfWeek schema:Saturday ; schema:opens ?o . ?p schema:address ?a . ?a schema:addressLocality ?town . FILTER(CONTAINS(LCASE(STR(?town)),\"aurich\")) FILTER(SUBSTR(STR(?o),1,5) < \"08:00\") }"
+  },
+  {
+    "question": "What is the postal code of places in Bad Nenndorf?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?zip WHERE { ?p schema:address ?a . ?a schema:addressLocality ?town ; schema:postalCode ?zip FILTER(CONTAINS(LCASE(STR(?town)),\"bad nenndorf\")) }"
+  },
+  {
+    "question": "Which breweries are in the dataset?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE { ?p a schema:Brewery ; schema:name ?name }"
+  }
+]

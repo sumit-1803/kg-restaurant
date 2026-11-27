@@ -1,0 +1,4 @@
+rdflib>=7.0
+openai>=1.40
+streamlit>=1.35
+pandas>=2.0

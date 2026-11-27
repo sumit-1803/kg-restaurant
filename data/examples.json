@@ -1,0 +1,18 @@
+[
+  {
+    "question": "How many places are in the dataset?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT (COUNT(DISTINCT ?p) AS ?count) WHERE { ?p a schema:FoodEstablishment . }"
+  },
+  {
+    "question": "Which vegetarian restaurants are there in Göttingen?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name WHERE {\n  ?p a schema:Restaurant ; schema:name ?name ; schema:servesCuisine ?c .\n  ?p schema:address ?a . ?a schema:addressLocality ?town .\n  FILTER(CONTAINS(LCASE(STR(?c)), \"vegetar\"))\n  FILTER(CONTAINS(LCASE(STR(?town)), \"göttingen\"))\n} LIMIT 50"
+  },
+  {
+    "question": "Which cafés in Einbeck are open on Sunday, and when?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT DISTINCT ?name ?opens ?closes WHERE {\n  ?p a schema:CafeOrCoffeeShop ; schema:name ?name ; schema:openingHoursSpecification ?oh .\n  ?p schema:address ?a . ?a schema:addressLocality ?town .\n  ?oh schema:dayOfWeek schema:Sunday ; schema:opens ?o ; schema:closes ?cl .\n  FILTER(CONTAINS(LCASE(STR(?town)), \"einbeck\"))\n  BIND(SUBSTR(STR(?o),1,5) AS ?opens) BIND(SUBSTR(STR(?cl),1,5) AS ?closes)\n} LIMIT 50"
+  },
+  {
+    "question": "Which towns have the most Italian places?",
+    "sparql": "PREFIX schema: <https://schema.org/>\nSELECT ?town (COUNT(DISTINCT ?p) AS ?n) WHERE {\n  ?p schema:servesCuisine ?c . ?p schema:address ?a . ?a schema:addressLocality ?town .\n  FILTER(CONTAINS(LCASE(STR(?c)), \"italien\") || CONTAINS(LCASE(STR(?c)), \"italian\"))\n} GROUP BY ?town ORDER BY DESC(?n) LIMIT 10"
+  }
+]
